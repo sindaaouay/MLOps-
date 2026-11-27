@@ -18,6 +18,13 @@ def run_cmd(cmd):
 
 
 # ---------- TASKS : code ----------
+@task(name="Récupérer le projet (git pull)")
+def git_pull():
+    rc = run_cmd(["git", "pull", "origin", "main"])
+    if rc != 0:
+        raise RuntimeError("Échec du git pull")
+
+
 @task(name="Installer les dépendances")
 def install_dependencies():
     cmd = [sys.executable, "-m", "pip", "install", "-r", "requirements.txt"]
@@ -81,6 +88,7 @@ def install_flow():
 
 @flow(name="code")
 def code_flow():
+    git_pull()
     install_dependencies()
     format_code()
     quality_code()
